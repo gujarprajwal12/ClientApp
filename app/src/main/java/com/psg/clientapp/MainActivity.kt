@@ -7,13 +7,14 @@ import android.content.ServiceConnection
 import android.os.Bundle
 import android.os.IBinder
 import android.util.Log
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.psg.clientapp.databinding.ActivityMainBinding
 import com.psg.common.CryptoUtil
-
+import com.psg.communication.IMessageService
 
 
 class MainActivity : AppCompatActivity() {
@@ -21,6 +22,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
 
     private var service: IMessageService? = null
+
 
     private val connection = object : ServiceConnection {
         override fun onServiceConnected(name: ComponentName?, binder: IBinder?) {
@@ -61,9 +63,13 @@ class MainActivity : AppCompatActivity() {
         bindService(intent, connection, BIND_AUTO_CREATE)
 
         button.setOnClickListener {
-            val encrypted = CryptoUtil.encrypt(input.text.toString())
-            val response = service?.sendMessage(encrypted)
-            result.text = CryptoUtil.decrypt(response ?: "")
+            if(input.text.toString().trim().isEmpty()){
+                Toast.makeText(this@MainActivity, "Please Enter the  Text", Toast.LENGTH_SHORT).show()
+            } else{
+                val encrypted = CryptoUtil.encrypt(input.text.toString())
+                val response = service?.sendMessage(encrypted)
+                result.text = CryptoUtil.decrypt(response ?: "")
+            }
         }
 
     }
