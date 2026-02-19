@@ -65,8 +65,8 @@ class MainActivity : AppCompatActivity() {
             val response = service?.sendMessage(encrypted)
             result.text = CryptoUtil.decrypt(response ?: "")
         }
-    }
 
+    }
 
     }
 
